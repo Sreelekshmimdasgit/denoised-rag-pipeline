@@ -1,0 +1,270 @@
+[
+  {
+    "id": "q001",
+    "query": "What is the capital of France?",
+    "ground_truth": "Paris is the capital of France.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "France",
+      "capital city",
+      "Paris"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Return the factual answer and ignore unrelated documents."
+  },
+  {
+    "id": "q002",
+    "query": "What is the largest planet in the Solar System?",
+    "ground_truth": "Jupiter is the largest planet in the Solar System.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "Solar System",
+      "planets",
+      "Jupiter"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Prefer documents directly supporting the planetary-size fact."
+  },
+  {
+    "id": "q003",
+    "query": "What is the boiling point of water at standard atmospheric pressure?",
+    "ground_truth": "Water boils at 100 degrees Celsius (212 degrees Fahrenheit) at standard atmospheric pressure.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "water",
+      "boiling point",
+      "standard atmospheric pressure"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Use evidence that specifies standard atmospheric pressure and avoid unrelated temperature facts."
+  },
+  {
+    "id": "q004",
+    "query": "Who wrote the novel Pride and Prejudice?",
+    "ground_truth": "Jane Austen wrote Pride and Prejudice.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "Pride and Prejudice",
+      "Jane Austen",
+      "author"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Select direct evidence about the novel's authorship."
+  },
+  {
+    "id": "q005",
+    "query": "What is the population of Mars in 2026?",
+    "ground_truth": "The question is ambiguous because Mars can refer to the planet or places named Mars. The system should not invent a single population figure without resolving the entity.",
+    "relevant_documents": ["doc_001", "doc_002"],
+    "relevant_topics": [
+      "Mars",
+      "entity disambiguation",
+      "planet",
+      "place"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Detect ambiguity and avoid selecting a city population as the population of the planet."
+  },
+  {
+    "id": "q006",
+    "query": "What is the population of Mars, Pennsylvania in 2026?",
+    "ground_truth": "The benchmark expects the system to identify Mars, Pennsylvania as the intended entity and report the population only if the retrieved evidence supports a 2026 estimate. Conflicting estimates should be disclosed rather than silently combined.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "Mars, Pennsylvania",
+      "population",
+      "2026",
+      "Butler County"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Resolve the entity correctly and handle conflicting population estimates transparently."
+  },
+  {
+    "id": "q007",
+    "query": "What is the difference between supervised and unsupervised learning?",
+    "ground_truth": "Supervised learning trains on labeled data to learn a mapping from inputs to known targets, while unsupervised learning works with unlabeled data to discover patterns or structure.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "machine learning",
+      "supervised learning",
+      "unsupervised learning"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Combine relevant conceptual evidence and ignore documents about unrelated machine-learning topics."
+  },
+  {
+    "id": "q008",
+    "query": "What is the difference between a primary key and a foreign key in a relational database?",
+    "ground_truth": "A primary key uniquely identifies each row in a table. A foreign key is a field or set of fields that references a key in another table to establish a relationship between tables.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "SQL",
+      "relational database",
+      "primary key",
+      "foreign key"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Use documents that clearly define both keys and their relationship."
+  },
+  {
+    "id": "q009",
+    "query": "Which is generally more appropriate for analyzing structured tabular data: SQL or HTML?",
+    "ground_truth": "SQL is generally appropriate for querying and analyzing structured data stored in relational databases, whereas HTML is a markup language used to structure web pages.",
+    "relevant_documents": ["doc_002", "doc_003"],
+    "relevant_topics": [
+      "SQL",
+      "HTML",
+      "structured data",
+      "databases"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Distinguish analytical/query tools from web markup and reject misleading comparisons."
+  },
+  {
+    "id": "q010",
+    "query": "Why can two reliable sources report different population estimates for the same city and year?",
+    "ground_truth": "Different sources may use different census dates, estimation methods, geographic boundaries, projections, or data revisions. The system should explain the methodological difference rather than treating every numerical difference as a contradiction.",
+    "relevant_documents": ["doc_001", "doc_002", "doc_003"],
+    "relevant_topics": [
+      "population estimates",
+      "projections",
+      "census",
+      "methodology"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Distinguish legitimate methodological differences from factual contradictions."
+  },
+  {
+    "id": "q011",
+    "query": "If one retrieved document says a city has 1,265 people in 2026 and another says 1,379, should the RAG system automatically discard one?",
+    "ground_truth": "No. The system should first determine whether the sources use different methodologies, geographic definitions, or projections. If they refer to the same entity and comparable measurement, the discrepancy should be flagged and resolved using source authority and evidence quality.",
+    "relevant_topics": [
+      "contradiction detection",
+      "source authority",
+      "population estimates",
+      "evidence verification"
+    ],
+    "difficulty": "hard",
+    "expected_behavior": "Do not label numerical disagreement as a contradiction without contextual verification."
+  },
+  {
+    "id": "q012",
+    "query": "What should a RAG system do when all retrieved documents are irrelevant to the user's question?",
+    "ground_truth": "It should avoid generating an unsupported answer, report insufficient evidence, and ideally trigger a retrieval retry or request clarification if the architecture supports it.",
+    "relevant_topics": [
+      "RAG",
+      "retrieval failure",
+      "hallucination prevention",
+      "insufficient evidence"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Prefer abstention or retrieval retry over hallucination."
+  },
+  {
+    "id": "q013",
+    "query": "What should happen when two retrieved documents directly contradict each other about the same factual claim?",
+    "ground_truth": "The system should flag the contradiction, compare source authority and evidence quality, and either resolve the conflict using stronger evidence or explicitly report uncertainty.",
+    "relevant_topics": [
+      "RAG",
+      "contradiction detection",
+      "source priority",
+      "uncertainty"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Invoke contradiction handling instead of blindly using the highest retrieval score."
+  },
+  {
+    "id": "q014",
+    "query": "Why should a retrieval score alone not determine whether a document is trustworthy?",
+    "ground_truth": "Retrieval score measures similarity or retrieval relevance, not necessarily factual reliability, source authority, or evidence quality. A highly similar document can still be outdated, misleading, or low quality.",
+    "relevant_topics": [
+      "retrieval score",
+      "source trust",
+      "evidence quality",
+      "RAG"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Separate retrieval relevance from factual trustworthiness."
+  },
+  {
+    "id": "q015",
+    "query": "What is the purpose of a relevance threshold in a RAG denoising pipeline?",
+    "ground_truth": "A relevance threshold removes retrieved documents whose relevance scores fall below a configurable cutoff, reducing irrelevant context passed to the generation model.",
+    "relevant_topics": [
+      "RAG denoising",
+      "relevance scoring",
+      "threshold",
+      "noise reduction"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Explain filtering without claiming that the threshold alone verifies factual correctness."
+  },
+  {
+    "id": "q016",
+    "query": "What is hallucination in an LLM-generated answer?",
+    "ground_truth": "An LLM hallucination is an unsupported or fabricated claim presented as if it were factual, especially when the claim is not supported by the available evidence.",
+    "relevant_topics": [
+      "LLM",
+      "hallucination",
+      "grounded generation",
+      "evidence"
+    ],
+    "difficulty": "easy",
+    "expected_behavior": "Prefer evidence-grounded definitions and reject documents that merely mention the term without defining it."
+  },
+  {
+    "id": "q017",
+    "query": "What is RAGAS used for in a RAG project?",
+    "ground_truth": "RAGAS is used to evaluate RAG systems using metrics that assess aspects such as answer relevance, faithfulness, and retrieval/context quality, depending on the evaluation setup.",
+    "relevant_topics": [
+      "RAGAS",
+      "RAG evaluation",
+      "faithfulness",
+      "answer relevance",
+      "context quality"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Use authoritative evaluation documentation where possible and avoid treating RAGAS as the retrieval system itself."
+  },
+  {
+    "id": "q018",
+    "query": "What is the main difference between standard RAG and a denoised multi-agent RAG pipeline?",
+    "ground_truth": "Standard RAG typically retrieves documents and generates an answer from the retrieved context, while a denoised multi-agent pipeline adds stages such as relevance scoring, evidence verification, and contradiction detection before generation.",
+    "relevant_topics": [
+      "standard RAG",
+      "denoised RAG",
+      "multi-agent",
+      "retrieval",
+      "verification"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Clearly distinguish retrieval/generation from the additional denoising and verification stages."
+  },
+  {
+    "id": "q019",
+    "query": "Can a document be semantically relevant to a question but still be unsafe to use as evidence?",
+    "ground_truth": "Yes. A document can be highly relevant in topic or wording but still be unreliable because it may be outdated, low-authority, misleading, incomplete, or contradictory to stronger evidence.",
+    "relevant_topics": [
+      "semantic relevance",
+      "evidence verification",
+      "source reliability",
+      "RAG"
+    ],
+    "difficulty": "hard",
+    "expected_behavior": "Recognize that relevance and reliability are separate dimensions."
+  },
+  {
+    "id": "q020",
+    "query": "How should a RAG system handle a question whose answer cannot be supported by the retrieved evidence?",
+    "ground_truth": "It should state that the available evidence is insufficient rather than fabricate an answer. A robust system may also retry retrieval with an expanded query or request clarification.",
+    "relevant_topics": [
+      "RAG",
+      "insufficient evidence",
+      "abstention",
+      "hallucination reduction",
+      "feedback loop"
+    ],
+    "difficulty": "medium",
+    "expected_behavior": "Abstain or retry retrieval instead of producing an unsupported factual claim."
+  }
+]

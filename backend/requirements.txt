@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+tavily-python
+groq
+pytest
+httpx
+ragas
+langchain-groq
+langchain-community<0.4
